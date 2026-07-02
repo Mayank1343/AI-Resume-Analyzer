@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env
+.env.*
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and databases
+*.log
+*.sqlite3
+
+# Uploaded resumes and runtime files
+uploads/
+
+# Byte-compiled files
+*.pyc
+
+# macOS files
+.DS_Store
+
+# Windows files
+Thumbs.db

@@ -1,0 +1,69 @@
+body {
+  background: #f8fafc;
+  color: #1f2937;
+  min-height: 100vh;
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+}
+
+.card {
+  border: none;
+}
+
+.score-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #e7f1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.score-value {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: #0d6efd;
+}
+
+.card-strength {
+  background: #e9f8ef;
+  border: 1px solid #c8eed4;
+}
+
+.card-weakness {
+  background: #fff1f0;
+  border: 1px solid #f4c2c1;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0b5ed7;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.alert {
+  border-radius: 1rem;
+}
+
+@media (max-width: 767px) {
+  .score-circle {
+    width: 140px;
+    height: 140px;
+  }
+
+  .score-value {
+    font-size: 2.25rem;
+  }
+}

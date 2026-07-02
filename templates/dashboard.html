@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row gy-4">
+  <div class="col-12">
+    <div class="card rounded-4 shadow-sm border-0 p-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+          <h3>Welcome back, {{ current_user.name }}.</h3>
+          <p class="text-muted mb-0">Upload a resume and paste a job description to receive AI-powered feedback.</p>
+        </div>
+        <a class="btn btn-outline-primary" href="#analysis-form">Analyze Resume</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card rounded-4 shadow-sm border-0 p-4">
+      <h4 class="mb-3">Upload Resume</h4>
+      <form id="analysis-form" method="post" action="{{ url_for('main.analyze') }}" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">Resume PDF</label>
+          <input class="form-control" type="file" name="resume_file" accept="application/pdf" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Job Title</label>
+          <input class="form-control" type="text" name="job_title" placeholder="e.g. Product Manager" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Job Description</label>
+          <textarea class="form-control" name="job_description" rows="9" minlength="100" maxlength="10000" placeholder="Paste the full job description here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Submit for Analysis</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card rounded-4 shadow-sm border-0 p-4">
+      <h4 class="mb-3">Recent Analyses</h4>
+      {% if recent_analyses %}
+        <div class="list-group">
+          {% for analysis in recent_analyses %}
+            <a href="{{ url_for('main.view_analysis', analysis_id=analysis.id) }}" class="list-group-item list-group-item-action rounded-4 mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong>{{ analysis.job_title }}</strong>
+                <span class="badge bg-primary">{{ analysis.ats_score }}%</span>
+              </div>
+              <div class="text-muted small">{{ analysis.resume_filename }} · {{ analysis.created_at.strftime('%b %d, %Y') }}</div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted">No analyses yet. Upload a resume to get started.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
